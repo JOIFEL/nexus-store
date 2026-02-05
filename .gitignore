@@ -1,0 +1,14 @@
+# Angular
+node_modules/
+dist/
+.angular/
+.vscode/
+
+# Go
+backend/cmd/api/main
+backend/cmd/api/main.exe
+*.exe
+*.log
+
+# Variables de Entorno (Seguridad)
+.env

@@ -1,0 +1,116 @@
+<div class="container-fluid">
+  <div class="row">
+    
+    <div class="col-12 bg-dark text-white p-3 d-flex justify-content-between align-items-center shadow">
+      <div class="d-flex align-items-center gap-3">
+        <h3 class="m-0">📦 NexusStore Admin</h3>
+        <a *ngIf="isAdmin" routerLink="/users" class="btn btn-outline-light btn-sm">
+          👥 Gestionar Usuarios
+        </a>
+      </div>
+      <button (click)="logout()" class="btn btn-outline-danger btn-sm">Cerrar Sesión</button>
+    </div>
+
+    <div class="col-12 p-4">
+      <div class="row">
+        
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+              <h5 class="m-0">{{ isEditing ? 'Editar Producto' : 'Nuevo Producto' }}</h5>
+            </div>
+            <div class="card-body">
+              <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+                
+                <div class="mb-3">
+                  <label class="form-label">Nombre</label>
+                  <input type="text" class="form-control" formControlName="name" placeholder="Ej: Laptop Gamer">
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Descripción</label>
+                  <input type="text" class="form-control" formControlName="description" placeholder="Detalles del producto">
+                </div>
+
+                <div class="row">
+                  <div class="col-6 mb-3">
+                    <label class="form-label">Precio ($)</label>
+                    <input type="number" class="form-control" formControlName="price">
+                  </div>
+                  <div class="col-6 mb-3">
+                    <label class="form-label">Stock</label>
+                    <input type="number" class="form-control" formControlName="stock">
+                  </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn" [ngClass]="isEditing ? 'btn-warning' : 'btn-success'" [disabled]="productForm.invalid">
+                    {{ isEditing ? 'Actualizar' : 'Guardar Producto' }}
+                  </button>
+                  <button type="button" *ngIf="isEditing" (click)="resetForm()" class="btn btn-secondary">
+                    Cancelar
+                  </button>
+                </div>
+
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white">
+              <h5 class="m-0 text-muted">Inventario Actual</h5>
+            </div>
+            <div class="card-body p-0">
+              
+              <div *ngIf="isLoading" class="text-center p-4">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p>Cargando productos...</p>
+              </div>
+
+              <table class="table table-hover table-striped m-0" *ngIf="!isLoading">
+                <thead class="table-light">
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th class="text-end">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let p of products">
+                    <td class="fw-bold">{{ p.name }}</td>
+                    <td>{{ p.description }}</td>
+                    <td class="text-success">${{ p.price }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="p.stock > 5 ? 'bg-success' : 'bg-danger'">
+                        {{ p.stock }} u.
+                      </span>
+                    </td>
+                    <td class="text-end">
+                      <button (click)="onEdit(p)" class="btn btn-sm btn-outline-primary me-2">
+                        ✏️
+                      </button>
+                      <button (click)="onDelete(p.id!)" class="btn btn-sm btn-outline-danger">
+                        🗑️
+                      </button>
+                    </td>
+                  </tr>
+                  <tr *ngIf="products.length === 0">
+                    <td colspan="5" class="text-center py-4 text-muted">
+                      No hay productos registrados aún.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

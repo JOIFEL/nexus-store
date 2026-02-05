@@ -1,0 +1,86 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-4 align-items-center">
+        <h2>👥 Gestión de Usuarios</h2>
+        <div>
+            <a routerLink="/products" class="btn btn-outline-primary me-2">Ir a Productos</a>
+            
+            <button (click)="logout()" class="btn btn-outline-danger">Salir</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    {{ isEditing ? 'Editar Usuario' : 'Nuevo Usuario' }}
+                </div>
+                <div class="card-body">
+                    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+                        
+                        <div class="mb-3">
+                            <label>Nombre Completo</label>
+                            <input type="text" formControlName="full_name" class="form-control" placeholder="Ej: Pepito Pérez">
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Usuario</label>
+                            <input type="text" formControlName="username" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Contraseña</label>
+                            <input type="password" formControlName="password" class="form-control" [placeholder]="isEditing ? 'Dejar vacío para no cambiar' : ''">
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Rol</label>
+                            <select formControlName="role" class="form-select">
+                                <option value="admin">Administrador</option>
+                                <option value="user">Empleado</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn w-100" [ngClass]="isEditing ? 'btn-warning' : 'btn-success'">
+                            {{ isEditing ? 'Actualizar' : 'Crear Usuario' }}
+                        </button>
+                        
+                        <button *ngIf="isEditing" (click)="resetForm()" type="button" class="btn btn-secondary w-100 mt-2">
+                            Cancelar Edición
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <table class="table table-striped shadow-sm align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let u of users">
+                        <td>{{ u.full_name }}</td>
+                        <td>{{ u.username }}</td>
+                        <td>
+                            <span class="badge" [ngClass]="u.role === 'admin' ? 'bg-primary' : 'bg-secondary'">
+                                {{ u.role | uppercase }}
+                            </span>
+                        </td>
+                        <td>
+                            <button (click)="onEdit(u)" class="btn btn-sm btn-info me-2 text-white">Editar</button>
+                            <button (click)="onDelete(u.id!)" class="btn btn-sm btn-danger">Eliminar</button>
+                        </td>
+                    </tr>
+                    <tr *ngIf="users.length === 0">
+                        <td colspan="4" class="text-center text-muted">No hay usuarios registrados.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
